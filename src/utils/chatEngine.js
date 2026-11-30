@@ -1,6 +1,6 @@
 import data from '../data/productData.json';
 
-export const FALLBACK = data.fallback;
+const FALLBACK = data.fallback;
 export const PRODUCTS = data.products;
 
 export const STAGES = {
@@ -34,7 +34,7 @@ const NUM = '(\\d+(?:\\.\\d+)?)\\s*(k|l|lakh)?\\b';
  * Parses budgets such as "500 - 1000", "500 to 1,000", "between 10k and 20k",
  * "under 800", "above 60000" or a bare "1000". Returns { min, max } or null.
  */
-export function parseBudget(input) {
+function parseBudget(input) {
   const text = normalize(input)
     .replace(/(\d),(?=\d)/g, '$1')
     .replace(/₹|\$|\brs\.?|\binr\b|\brupees?\b/g, ' ')
@@ -62,7 +62,7 @@ export function parseBudget(input) {
   return null;
 }
 
-export function findRecommendation(product, { min, max }) {
+function findRecommendation(product, { min, max }) {
   // "under X": the highest bucket that fits entirely within the ceiling.
   if (min === 0 && max !== Infinity) {
     const fitting = product.recommendations.filter((r) => r.max !== null && r.max <= max);

@@ -1,8 +1,7 @@
 {
   "fallback": "Sorry, I did not understand your query!",
   "responses": {
-    "askProductFirst": "Thanks! Which product are you looking for? You can choose Jeans, Smartphone, Laptop or T-Shirt.",
-    "invalidBudget": "Please enter a valid budget range, for example 500 - 1000."
+    "askProductFirst": "Thanks! Which product are you looking for? You can choose Jeans, Smartphone, Laptop or T-Shirt."
   },
   "intents": [
     {
