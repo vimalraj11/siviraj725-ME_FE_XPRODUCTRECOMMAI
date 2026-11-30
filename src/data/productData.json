@@ -1,0 +1,266 @@
+{
+  "fallback": "Sorry, I did not understand your query!",
+  "responses": {
+    "askProductFirst": "Thanks! Which product are you looking for? You can choose Jeans, Smartphone, Laptop or T-Shirt.",
+    "invalidBudget": "Please enter a valid budget range, for example 500 - 1000."
+  },
+  "intents": [
+    {
+      "id": "greeting",
+      "patterns": ["hi", "hello", "hey", "good morning", "good evening", "good afternoon"],
+      "response": "Hello! I can recommend Jeans, Smartphones, Laptops and T-Shirts. Which product are you looking for?"
+    },
+    {
+      "id": "thanks",
+      "patterns": ["thanks", "thank you", "thx"],
+      "response": "You're welcome! Click \"Want new suggestion?\" any time to look for another product."
+    },
+    {
+      "id": "help",
+      "patterns": ["help", "what can you do"],
+      "response": "Tell me which product you want (Jeans, Smartphone, Laptop or T-Shirt), then share your budget range like 500 - 1000 and I'll suggest the best options."
+    }
+  ],
+  "products": [
+    {
+      "id": "jeans",
+      "name": "Jeans",
+      "icon": "👖",
+      "tagline": "Denim for every fit and budget",
+      "keywords": ["jeans", "jean", "denim"],
+      "response": "Great choice! I can help you find the perfect pair of Jeans. What is your budget range? Please enter it like 500 - 1000.",
+      "recommendations": [
+        {
+          "min": 0,
+          "max": 500,
+          "response": "Under ₹500, these are the best Jeans picks:",
+          "items": [
+            { "name": "Roadster Basic Slim Fit Jeans", "price": "₹449" },
+            { "name": "Max Fashion Regular Fit Jeans", "price": "₹499" },
+            { "name": "Flying Machine Outlet Straight Jeans", "price": "₹479" }
+          ]
+        },
+        {
+          "min": 500,
+          "max": 1000,
+          "response": "For a budget of ₹500 - ₹1,000, these are the best Jeans picks:",
+          "items": [
+            { "name": "Roadster Men Skinny Fit Stretchable Jeans", "price": "₹799" },
+            { "name": "HIGHLANDER Slim Fit Mid-Rise Jeans", "price": "₹699" },
+            { "name": "Mast & Harbour Tapered Fit Jeans", "price": "₹949" }
+          ]
+        },
+        {
+          "min": 1000,
+          "max": 2000,
+          "response": "For a budget of ₹1,000 - ₹2,000, these are the best Jeans picks:",
+          "items": [
+            { "name": "Levi's 511 Slim Fit Jeans", "price": "₹1,899" },
+            { "name": "Pepe Jeans Straight Fit Jeans", "price": "₹1,599" },
+            { "name": "Wrangler Regular Fit Jeans", "price": "₹1,399" }
+          ]
+        },
+        {
+          "min": 2000,
+          "max": 5000,
+          "response": "For a budget of ₹2,000 - ₹5,000, these are the best Jeans picks:",
+          "items": [
+            { "name": "Levi's 501 Original Fit Jeans", "price": "₹3,299" },
+            { "name": "Tommy Hilfiger Scanton Slim Jeans", "price": "₹4,499" },
+            { "name": "Calvin Klein Slim Taper Jeans", "price": "₹4,799" }
+          ]
+        },
+        {
+          "min": 5000,
+          "max": null,
+          "response": "For a premium budget above ₹5,000, these are the best Jeans picks:",
+          "items": [
+            { "name": "Diesel D-Strukt Slim Jeans", "price": "₹12,999" },
+            { "name": "Armani Exchange J13 Slim Jeans", "price": "₹8,990" },
+            { "name": "G-Star RAW 3301 Straight Jeans", "price": "₹7,499" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "smartphone",
+      "name": "Smartphone",
+      "icon": "📱",
+      "tagline": "Phones from budget to flagship",
+      "keywords": ["smartphone", "smart phone", "phone", "mobile", "cellphone"],
+      "response": "Great choice! I can help you find the right Smartphone. What is your budget range? Please enter it like 10000 - 20000.",
+      "recommendations": [
+        {
+          "min": 0,
+          "max": 10000,
+          "response": "Under ₹10,000, these are the best Smartphone picks:",
+          "items": [
+            { "name": "Redmi A3", "price": "₹7,299" },
+            { "name": "Samsung Galaxy M05", "price": "₹6,999" },
+            { "name": "POCO C65", "price": "₹8,499" }
+          ]
+        },
+        {
+          "min": 10000,
+          "max": 20000,
+          "response": "For a budget of ₹10,000 - ₹20,000, these are the best Smartphone picks:",
+          "items": [
+            { "name": "Redmi Note 13 5G", "price": "₹16,999" },
+            { "name": "Samsung Galaxy M35 5G", "price": "₹14,999" },
+            { "name": "Motorola G85 5G", "price": "₹17,999" }
+          ]
+        },
+        {
+          "min": 20000,
+          "max": 35000,
+          "response": "For a budget of ₹20,000 - ₹35,000, these are the best Smartphone picks:",
+          "items": [
+            { "name": "Nothing Phone (2a)", "price": "₹23,999" },
+            { "name": "OnePlus Nord 4", "price": "₹29,999" },
+            { "name": "Samsung Galaxy A35 5G", "price": "₹30,999" }
+          ]
+        },
+        {
+          "min": 35000,
+          "max": 60000,
+          "response": "For a budget of ₹35,000 - ₹60,000, these are the best Smartphone picks:",
+          "items": [
+            { "name": "OnePlus 12R", "price": "₹39,999" },
+            { "name": "Google Pixel 8a", "price": "₹49,999" },
+            { "name": "Samsung Galaxy S23 FE", "price": "₹54,999" }
+          ]
+        },
+        {
+          "min": 60000,
+          "max": null,
+          "response": "For a flagship budget above ₹60,000, these are the best Smartphone picks:",
+          "items": [
+            { "name": "Apple iPhone 16", "price": "₹79,900" },
+            { "name": "Samsung Galaxy S24", "price": "₹74,999" },
+            { "name": "Google Pixel 9", "price": "₹79,999" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "laptop",
+      "name": "Laptop",
+      "icon": "💻",
+      "tagline": "For study, work and gaming",
+      "keywords": ["laptop", "notebook", "macbook", "ultrabook"],
+      "response": "Great choice! I can help you find the right Laptop. What is your budget range? Please enter it like 40000 - 60000.",
+      "recommendations": [
+        {
+          "min": 0,
+          "max": 30000,
+          "response": "Under ₹30,000, these are the best Laptop picks:",
+          "items": [
+            { "name": "Acer Aspire 3 (Ryzen 3)", "price": "₹26,990" },
+            { "name": "Lenovo IdeaPad Slim 1", "price": "₹27,490" },
+            { "name": "HP Chromebook 14", "price": "₹24,999" }
+          ]
+        },
+        {
+          "min": 30000,
+          "max": 50000,
+          "response": "For a budget of ₹30,000 - ₹50,000, these are the best Laptop picks:",
+          "items": [
+            { "name": "HP 15s (Intel Core i5)", "price": "₹44,990" },
+            { "name": "ASUS Vivobook 15 (Ryzen 5)", "price": "₹39,990" },
+            { "name": "Lenovo IdeaPad Slim 3", "price": "₹47,490" }
+          ]
+        },
+        {
+          "min": 50000,
+          "max": 80000,
+          "response": "For a budget of ₹50,000 - ₹80,000, these are the best Laptop picks:",
+          "items": [
+            { "name": "Apple MacBook Air M2", "price": "₹74,990" },
+            { "name": "ASUS TUF Gaming F15 (RTX 3050)", "price": "₹62,990" },
+            { "name": "Dell Inspiron 14 Plus", "price": "₹72,990" }
+          ]
+        },
+        {
+          "min": 80000,
+          "max": 120000,
+          "response": "For a budget of ₹80,000 - ₹1,20,000, these are the best Laptop picks:",
+          "items": [
+            { "name": "Apple MacBook Air M3 15\"", "price": "₹1,14,900" },
+            { "name": "Lenovo Legion 5 (RTX 4060)", "price": "₹1,09,990" },
+            { "name": "HP Spectre x360 14", "price": "₹1,19,990" }
+          ]
+        },
+        {
+          "min": 120000,
+          "max": null,
+          "response": "For a premium budget above ₹1,20,000, these are the best Laptop picks:",
+          "items": [
+            { "name": "Apple MacBook Pro 14\" (M4 Pro)", "price": "₹1,99,900" },
+            { "name": "ASUS ROG Zephyrus G14", "price": "₹1,79,990" },
+            { "name": "Dell XPS 14", "price": "₹1,89,990" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tshirt",
+      "name": "T-Shirt",
+      "icon": "👕",
+      "tagline": "Everyday tees and premium cotton",
+      "keywords": ["t-shirt", "t shirt", "tshirt", "tee", "tees"],
+      "response": "Great choice! I can help you find the perfect T-Shirt. What is your budget range? Please enter it like 500 - 1000.",
+      "recommendations": [
+        {
+          "min": 0,
+          "max": 300,
+          "response": "Under ₹300, these are the best T-Shirt picks:",
+          "items": [
+            { "name": "Amazon Brand Symbol Crew Neck Tee", "price": "₹249" },
+            { "name": "Dennis Lingo Solid Round Neck Tee", "price": "₹279" },
+            { "name": "Max Basic Cotton Tee", "price": "₹299" }
+          ]
+        },
+        {
+          "min": 300,
+          "max": 500,
+          "response": "For a budget of ₹300 - ₹500, these are the best T-Shirt picks:",
+          "items": [
+            { "name": "Bewakoof Oversized Graphic Tee", "price": "₹449" },
+            { "name": "Roadster Pure Cotton Tee", "price": "₹399" },
+            { "name": "HRX Active Dri-Fit Tee", "price": "₹479" }
+          ]
+        },
+        {
+          "min": 500,
+          "max": 1000,
+          "response": "For a budget of ₹500 - ₹1,000, these are the best T-Shirt picks:",
+          "items": [
+            { "name": "Jack & Jones Slim Fit Crew Tee", "price": "₹799" },
+            { "name": "Puma Essentials Logo Tee", "price": "₹899" },
+            { "name": "U.S. Polo Assn. Polo T-Shirt", "price": "₹949" }
+          ]
+        },
+        {
+          "min": 1000,
+          "max": 2000,
+          "response": "For a budget of ₹1,000 - ₹2,000, these are the best T-Shirt picks:",
+          "items": [
+            { "name": "Levi's Housemark Graphic Tee", "price": "₹1,199" },
+            { "name": "Nike Sportswear Club Tee", "price": "₹1,495" },
+            { "name": "Tommy Hilfiger Flag Logo Tee", "price": "₹1,899" }
+          ]
+        },
+        {
+          "min": 2000,
+          "max": null,
+          "response": "For a premium budget above ₹2,000, these are the best T-Shirt picks:",
+          "items": [
+            { "name": "Lacoste Pima Cotton Crew Tee", "price": "₹4,500" },
+            { "name": "Calvin Klein Monogram Tee", "price": "₹2,999" },
+            { "name": "Ralph Lauren Classic Fit Tee", "price": "₹5,499" }
+          ]
+        }
+      ]
+    }
+  ]
+}
