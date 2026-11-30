@@ -1,59 +1,86 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Navigate, Route, Routes } from 'react-router-dom';
-import Header from './components/Header.jsx';
-import Toast from './components/Toast.jsx';
-import ChatPage from './pages/ChatPage.jsx';
-import HistoryPage from './pages/HistoryPage.jsx';
-import { PRODUCTS, STAGES, findProduct, getBotReply } from './utils/chatEngine.js';
-import { KEYS, createId, readJSON, writeJSON } from './utils/storage.js';
+import Header from './components/Header';
+import Toast from './components/Toast';
+import ChatPage from './pages/ChatPage';
+import HistoryPage from './pages/HistoryPage';
+import { PRODUCTS, STAGES, findProduct, getBotReply } from './utils/chatEngine';
+import { KEYS, createId, readJSON, writeJSON } from './utils/storage';
 
 const getInitialTheme = () => {
   try {
     const saved = localStorage.getItem(KEYS.theme);
     if (saved === 'light' || saved === 'dark') return saved;
   } catch {
-    /* ignore */
+    /* storage blocked: fall through */
   }
   return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+};
+
+const conversationTitle = (messages) => {
+  const products = messages
+    .filter((m) => m.sender === 'user')
+    .map((m) => findProduct(m.text)?.name)
+    .filter(Boolean);
+  return [...new Set(products)].join(' & ') || messages.find((m) => m.sender === 'user')?.text || 'Conversation';
 };
 
 /**
  * Root component. Owns all application state so the active chat survives
  * navigating between "/" and "/history":
  *  - the current conversation (messages, stage, selected product, overall rating/feedback)
- *  - saved conversations and per-response feedback, both persisted in localStorage
+ *  - saved conversations and per-response feedback, persisted in localStorage
  *  - the light/dark theme
+ *
+ * Every conversation is saved automatically as soon as it has a message, and kept in
+ * sync on every change, so nothing is lost on refresh.
  */
 export default function App() {
-  // Theme
   const [theme, setTheme] = useState(getInitialTheme);
 
   // Current chat
   const [conversationId, setConversationId] = useState(createId);
+  const [createdAt, setCreatedAt] = useState(() => new Date().toISOString());
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState('');
   const [selectedProductId, setSelectedProductId] = useState(null);
-  const selectedProduct = PRODUCTS.find((p) => p.id === selectedProductId)?.name || null;
   const [stage, setStage] = useState(STAGES.PRODUCT);
   const [overallRating, setOverallRating] = useState(0);
   const [overallFeedback, setOverallFeedback] = useState('');
-  const [isSaved, setIsSaved] = useState(false);
+  const selectedProduct = PRODUCTS.find((p) => p.id === selectedProductId)?.name || null;
 
-  // Persisted data: read from localStorage during initialisation (lazy useState),
-  // so the very first render already has saved data. No empty-state flash on
-  // /history, and no risk of persisting [] over stored data before it loads.
+  // Persisted data, read during initialisation so the first render already has it.
   const [conversations, setConversations] = useState(() => readJSON(KEYS.conversations, []));
   const [responseFeedback, setResponseFeedback] = useState(() => readJSON(KEYS.responseFeedback, {}));
 
   const [toast, setToast] = useState('');
   const toastTimer = useRef(null);
 
-  // Persist to localStorage whenever the data changes.
-  useEffect(() => {
+  // Keep the saved copy of the current conversation in sync. Layout effects run before
+  // the browser paints, so a reply is already in localStorage by the time it is visible.
+  useLayoutEffect(() => {
+    if (!messages.length) return;
+    setConversations((prev) => {
+      const conversation = {
+        id: conversationId,
+        title: conversationTitle(messages),
+        createdAt,
+        updatedAt: new Date().toISOString(),
+        messages: messages.map((m) =>
+          m.sender === 'bot' && responseFeedback[m.id] ? { ...m, feedback: responseFeedback[m.id] } : m,
+        ),
+        rating: overallRating,
+        feedback: overallFeedback.trim(),
+      };
+      return [conversation, ...prev.filter((c) => c.id !== conversationId)];
+    });
+  }, [messages, overallRating, overallFeedback, responseFeedback, conversationId, createdAt]);
+
+  useLayoutEffect(() => {
     writeJSON(KEYS.conversations, conversations);
   }, [conversations]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     writeJSON(KEYS.responseFeedback, responseFeedback);
   }, [responseFeedback]);
 
@@ -74,77 +101,36 @@ export default function App() {
     toastTimer.current = setTimeout(() => setToast(''), 2500);
   };
 
-  const buildConversation = () => {
-    const existing = conversations.find((c) => c.id === conversationId);
-    const firstUser = messages.find((m) => m.sender === 'user');
-    return {
-      id: conversationId,
-      title: [...new Set(messages.filter((m) => m.sender === 'user').map((m) => findProduct(m.text)?.name).filter(Boolean))].join(' & ') || firstUser?.text || 'Conversation',
-      createdAt: existing?.createdAt || messages[0]?.time || new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      messages: messages.map((m) =>
-        m.sender === 'bot' && responseFeedback[m.id] ? { ...m, feedback: responseFeedback[m.id] } : m,
-      ),
-      rating: overallRating,
-      feedback: overallFeedback.trim(),
-    };
-  };
-
-  const upsertConversation = (conversation) =>
-    setConversations((prev) => {
-      const rest = prev.filter((c) => c.id !== conversation.id);
-      return [conversation, ...rest];
-    });
-
-  // Once a conversation has been saved, keep the saved copy in sync with edits.
-  useEffect(() => {
-    if (isSaved && messages.length) upsertConversation(buildConversation());
-    // buildConversation/upsertConversation are recreated every render; listing the
-    // underlying state values is what should trigger a re-sync.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [messages, overallRating, overallFeedback, responseFeedback]);
-
   const sendMessage = (rawText) => {
     const text = rawText.trim();
     if (!text) return;
     const now = new Date().toISOString();
     const { reply, next } = getBotReply(text, { stage, productId: selectedProductId });
-    const userMsg = { id: createId(), sender: 'user', text, time: now };
-    const botMsg = { id: createId(), sender: 'bot', ...reply, time: now };
-    setMessages((prev) => [...prev, userMsg, botMsg]);
+    setMessages((prev) => [
+      ...prev,
+      { id: createId(), sender: 'user', text, time: now },
+      { id: createId(), sender: 'bot', ...reply, time: now },
+    ]);
     setStage(next.stage);
     setSelectedProductId(next.productId || null);
     setInput('');
   };
 
   const saveConversation = () => {
-    if (!messages.length) {
-      showToast('Start a conversation before saving.');
-      return false;
-    }
-    upsertConversation(buildConversation());
-    setIsSaved(true);
-    showToast('Conversation saved!');
-    return true;
+    // Conversations are saved automatically; this confirms it for the user.
+    showToast(messages.length ? 'Conversation saved!' : 'Start a conversation before saving.');
   };
 
-  const resetChat = () => {
+  /** "Want new suggestion?": the current chat is already saved, so just start fresh. */
+  const startNewConversation = () => {
     setConversationId(createId());
+    setCreatedAt(new Date().toISOString());
     setMessages([]);
     setInput('');
     setSelectedProductId(null);
     setStage(STAGES.PRODUCT);
     setOverallRating(0);
     setOverallFeedback('');
-    setIsSaved(false);
-  };
-
-  const startNewConversation = () => {
-    if (messages.length) {
-      upsertConversation(buildConversation());
-      showToast('Conversation saved. Starting a new one!');
-    }
-    resetChat();
   };
 
   const updateResponseFeedback = (messageId, patch) =>
@@ -153,11 +139,18 @@ export default function App() {
       [messageId]: { ...prev[messageId], ...patch, updatedAt: new Date().toISOString() },
     }));
 
-  const deleteConversation = (id) => setConversations((prev) => prev.filter((c) => c.id !== id));
+  const deleteConversation = (id) => {
+    setConversations((prev) => prev.filter((c) => c.id !== id));
+    if (id === conversationId) startNewConversation();
+  };
 
   return (
     <div className="app">
-      <Header theme={theme} onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))} />
+      <Header
+        theme={theme}
+        onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
+        onNewConversation={startNewConversation}
+      />
       <main className="main">
         <Routes>
           <Route
@@ -171,7 +164,6 @@ export default function App() {
                 selectedProduct={selectedProduct}
                 onSend={sendMessage}
                 onSave={saveConversation}
-                onNewConversation={startNewConversation}
                 responseFeedback={responseFeedback}
                 onResponseFeedback={updateResponseFeedback}
                 overallRating={overallRating}

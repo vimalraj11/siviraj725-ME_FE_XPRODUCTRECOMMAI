@@ -1,120 +1,95 @@
 # Product Recommendation AI
 
-A chatbot that helps shoppers find products that fit their budget. Pick a product (Jeans, Smartphone, Laptop or T-Shirt), give a budget range such as `500 - 1000`, and the bot replies with matching recommendations. All replies are predefined in a JSON file, so no backend or API key is needed.
+A chatbot that helps shoppers find products that fit their budget:
+
+1. Ask about a product, for example **Jeans**.
+2. The bot asks you to pick a budget range.
+3. It replies with recommended brands and links.
+
+Every reply comes from two predefined JSON files, so no backend or API key is needed.
 
 **Live demo:** https://siviraj725-me-fe-xproductrecommai.vercel.app
 
 ## Features
 
-- **Multi-turn chat:** product → budget → recommendation. You can also do it in one message, e.g. `laptop under 60000`.
-- **Quick suggestion cards** for the four products, shown on an empty chat and as chips above the input once a chat is in progress.
-- **Flexible budget input:** `500 - 1000`, `500 to 1,000`, `₹10k - ₹20k`, `between 10000 and 20000`, `under 800`, `above 60000`, or just `1000`.
-- **Fallback reply:** any query the JSON doesn't cover gets exactly `Sorry, I did not understand your query!`.
+- **Two-step chat driven by JSON:**
+  - `src/aiData/sampleData.json` maps a product to its budget question, for example `Jeans` → `Please select your budget (500 - 1000, 1000 - 1500, 1500 - 2000)`.
+  - `src/aiData/sampleProductData.json` maps product + budget to suggestions, for example `Jeans 500 - 1000` → brands with links.
+- **Budget input:** pick a range from clickable chips, or type it (`500 - 1000`, `500-1000`, `₹10k - ₹20k`, `under 20000`). You can also ask in one message, e.g. `Laptop 50000 - 80000`.
+- **Forgiving matching:** ignores case, extra spaces and separators (`  jEaNs `, `t shirt`, `smartphones`).
+- **Fallback reply:** any question the JSON doesn't cover gets exactly `Sorry, I did not understand your query!`.
 - **Per-response feedback:** thumbs up/down buttons float over an AI reply on hover (or keyboard focus).
   - 👍 opens a 1–5 star rating.
   - 👎 opens a **Provide Additional Feedback** dialog with a text box.
-  - Both are saved to localStorage straight away.
-- **End-of-conversation feedback:** a 5-star rating plus written feedback, saved with the conversation.
-- **Save and history:**
-  - **Save** stores the current conversation. Later edits to it stay in sync.
-  - **Want new suggestion?** saves the conversation and starts a fresh chat.
-  - **Previous Recommendations** (`/history`) lists saved conversations with their messages, ratings and feedback, and can filter them by rating (All Ratings, 1–5).
-- **Dark/light mode:** follows the system setting on first visit, remembers your choice, and applies it before first paint (no flash).
-- **Responsive:** works from 320 px phones up to desktop.
-- **Accessible:**
-  - semantic headings and labelled controls
-  - star ratings use radio-group semantics
-  - the dialog keeps focus inside, closes with Escape, and returns focus when it closes
-  - live regions announce new messages and toasts
+- **End-of-conversation feedback:** a 5-star rating plus written feedback.
+- **Saved automatically:** each conversation, with its rating and feedback, is saved to `localStorage` as soon as it has a message and survives a refresh.
+- **Want new suggestion?** (`<a href="/">`) starts a new conversation and keeps the earlier ones.
+- **Past Conversations** (`<a href="/history">`) opens **Previous Suggestions**, the list of saved conversations, with a **Filter by rating** dropdown (All Ratings, 1–5).
+- **Dark/light mode** that remembers your choice.
+- **Responsive layout and accessible controls:** keyboard support, labelled controls, and a dialog that keeps focus inside it.
 
 ## Tech stack
 
 | Area | Choice |
 | --- | --- |
-| UI | React 19 (function components and hooks) |
-| Routing | React Router 7 (`BrowserRouter`) |
-| Build | Vite |
+| UI | React 18 (function components and hooks) |
+| Routing | React Router 6 |
+| Tooling | Create React App (`react-scripts` 5) |
 | Styling | Plain CSS with custom properties (theme tokens) |
 | Storage | `localStorage` |
-| Linting | ESLint 9 + `react-hooks` plugin |
-| Hosting | Vercel (`vercel.json` rewrites all paths to `index.html` so `/history` works on refresh) |
+| Hosting | Vercel (`vercel.json` rewrites every path to `index.html`) |
+
+`@mui/material` is listed in `package.json` to match the original project setup. The UI itself uses plain CSS.
 
 ## Getting started
 
 ```bash
 npm install
-npm run dev       # start the dev server at http://localhost:5173
-npm run build     # production build in dist/
-npm run preview   # serve the production build locally
-npm run lint      # run ESLint
+npm start          # dev server at http://localhost:3000
+npm run build      # production build in build/
 ```
 
 ## Project structure
 
 ```
 src/
-├── App.jsx                     # Root: owns all state, persistence and routes
-├── main.jsx                    # Entry: BrowserRouter + App
-├── index.css                   # Theme tokens (light/dark), layout and responsive rules
-├── data/
-│   └── productData.json        # All predefined replies, products and budget brackets
+├── index.js                     # Entry: BrowserRouter + App
+├── App.js                       # Root: state, automatic localStorage saving, routes
+├── index.css                    # Theme tokens, layout, responsive rules
+├── aiData/
+│   ├── sampleData.json          # product -> budget question
+│   └── sampleProductData.json   # product + budget -> suggestions
+├── assets/                      # bot.png, person.png, edit.png, newchat.png
 ├── utils/
-│   ├── chatEngine.js           # Pure chat logic: product matching, budget parsing, replies
-│   └── storage.js              # Safe localStorage helpers and id generator
+│   ├── chatEngine.js            # Reads the JSON, matches queries, parses budgets, builds replies
+│   └── storage.js               # Safe localStorage helpers
 ├── pages/
-│   ├── ChatPage.jsx            # "/": chat, suggestion cards and conversation feedback
-│   └── HistoryPage.jsx         # "/history": saved conversations and rating filter
+│   ├── ChatPage.js              # "/"
+│   └── HistoryPage.js           # "/history"
 └── components/
-    ├── Header.jsx              # <h1>, navigation and theme toggle
-    ├── ThemeToggle.jsx
-    ├── SuggestionCards.jsx     # Product cards (empty chat) or chips (during a chat)
-    ├── ChatMessage.jsx         # A message bubble, with hover feedback controls for AI replies
-    ├── StarRating.jsx          # Reusable 5-star input / read-only display
-    ├── FeedbackModal.jsx       # "Provide Additional Feedback" dialog
-    ├── ConversationFeedback.jsx# End-of-conversation rating and feedback
-    ├── ChatInput.jsx           # Query input with Ask / Save buttons
-    ├── RatingFilter.jsx        # "Filter by rating" dropdown
-    ├── Toast.jsx               # Status messages ("Conversation saved!")
-    └── Icons.jsx               # Inline SVG icons
+    ├── Header.js                # <h1>, "Want new suggestion?", "Past Conversations", theme toggle
+    ├── ChatMessage.js           # Bubbles, budget chips, suggestion links, thumbs feedback
+    ├── ChatInput.js             # Input + Ask (submit) + Save
+    ├── FeedbackModal.js         # "Provide Additional Feedback"
+    ├── ConversationFeedback.js  # End-of-conversation rating and feedback
+    ├── StarRating.js, RatingFilter.js, SuggestionCards.js, ThemeToggle.js, Toast.js, Icons.js
 ```
 
 ## How the chat works
 
-`getBotReply(input, state)` in `src/utils/chatEngine.js` is a pure function. It takes the user's text and the current `{ stage, productId }` and returns the reply plus the next state:
+`getBotReply(input, { stage, productId })` in `chatEngine.js` is a pure function:
 
-1. **Product and budget in one message** → recommendation; stage becomes `done`.
-2. **Product only** → that product's reply asking for a budget; stage becomes `budget`.
-3. **Budget only:**
-   - if a product is already selected → recommendation for it;
-   - otherwise → a prompt to choose a product first.
-4. **Greeting / thanks / help** → the matching reply from `intents`.
-5. **Anything else** → `Sorry, I did not understand your query!`.
+1. **A product from `sampleData.json`** (exact, case-insensitive or inside a sentence) → that product's budget question, with the ranges shown as chips.
+2. **A budget**, once a product is chosen (or both in one message) → the matching `sampleProductData.json` entry, as brand names with links.
+3. **A budget the data doesn't cover** → the product's budget question again.
+4. **Anything else** → `Sorry, I did not understand your query!`.
 
-Each product has contiguous budget brackets from ₹0 upward, so any valid budget maps to one bracket:
-- A **range** uses its midpoint.
-- **"Under X"** uses the highest bracket that fits entirely within X.
-- **"Above X"** uses X.
-
-### Adding or editing products
-
-Everything lives in `src/data/productData.json`. To add a product, add an entry to `products` with:
-- `id`, `name`, `icon`, `tagline`
-- `keywords` (words that identify it in a query)
-- `response` (the budget question)
-- `recommendations`: brackets of `{ min, max, response, items[] }`, using `max: null` for the open-ended top bracket.
-
-The suggestion cards and chat logic pick the new product up automatically.
+The JSON readers accept arrays of `{ question, response }` (or similar key names such as `query`/`answer`), plain objects, and nested `{ product: { "500 - 1000": [...] } }` data. Suggestions can be strings or objects such as `{ brand, link }`.
 
 ## Data persistence
 
 | localStorage key | Contents |
 | --- | --- |
-| `conversations` | Saved conversations: `{ id, title, createdAt, updatedAt, messages[], rating, feedback }`. Each AI message includes its thumbs feedback. |
-| `responseFeedback` | Per-response feedback, keyed by message id: `{ liked, rating, comment, updatedAt }` |
+| `conversations` | `{ id, title, createdAt, updatedAt, messages[], rating, feedback }`, newest first |
+| `responseFeedback` | Per-reply `{ liked, rating, comment }`, keyed by message id |
 | `theme` | `"light"` or `"dark"` |
-
-Reads and writes are wrapped in `try/catch`, so the app still works if storage is blocked (for example in some private windows).
-
-## Deployment
-
-The app is deployed on Vercel, connected to this GitHub repository, so every push to `main` deploys to production. `vercel.json` rewrites all routes to `index.html` so client-side routes such as `/history` load directly.

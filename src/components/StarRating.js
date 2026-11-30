@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { StarIcon } from './Icons.jsx';
+import { StarIcon } from './Icons';
 
 export default function StarRating({ value = 0, onChange, readOnly = false, size = 22, label = 'Rating' }) {
   const [hover, setHover] = useState(0);

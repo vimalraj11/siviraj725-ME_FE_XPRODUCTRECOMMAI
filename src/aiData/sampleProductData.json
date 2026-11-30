@@ -1,0 +1,272 @@
+[
+  {
+    "id": 1,
+    "question": "Jeans 500 - 1000",
+    "response": [
+      {
+        "brand": "Roadster",
+        "link": "https://www.myntra.com/roadster-jeans"
+      },
+      {
+        "brand": "HIGHLANDER",
+        "link": "https://www.flipkart.com/search?q=highlander+jeans"
+      },
+      {
+        "brand": "Mast & Harbour",
+        "link": "https://www.myntra.com/mast-harbour-jeans"
+      }
+    ]
+  },
+  {
+    "id": 2,
+    "question": "Jeans 1000 - 1500",
+    "response": [
+      {
+        "brand": "Pepe Jeans",
+        "link": "https://www.myntra.com/pepe-jeans"
+      },
+      {
+        "brand": "Wrangler",
+        "link": "https://www.myntra.com/wrangler-jeans"
+      },
+      {
+        "brand": "Flying Machine",
+        "link": "https://www.myntra.com/flying-machine-jeans"
+      }
+    ]
+  },
+  {
+    "id": 3,
+    "question": "Jeans 1500 - 2000",
+    "response": [
+      {
+        "brand": "Levi's",
+        "link": "https://www.levi.in/men/jeans"
+      },
+      {
+        "brand": "Jack & Jones",
+        "link": "https://www.myntra.com/jack-jones-jeans"
+      },
+      {
+        "brand": "Lee",
+        "link": "https://www.myntra.com/lee-jeans"
+      }
+    ]
+  },
+  {
+    "id": 4,
+    "question": "T-Shirt 200 - 500",
+    "response": [
+      {
+        "brand": "Bewakoof",
+        "link": "https://www.bewakoof.com/men-t-shirts"
+      },
+      {
+        "brand": "Roadster",
+        "link": "https://www.myntra.com/roadster-tshirts"
+      },
+      {
+        "brand": "Amazon Brand - Symbol",
+        "link": "https://www.amazon.in/s?k=symbol+tshirt"
+      }
+    ]
+  },
+  {
+    "id": 5,
+    "question": "T-Shirt 500 - 1000",
+    "response": [
+      {
+        "brand": "Puma",
+        "link": "https://in.puma.com/in/en/men/clothing/t-shirts"
+      },
+      {
+        "brand": "U.S. Polo Assn.",
+        "link": "https://www.myntra.com/us-polo-assn-tshirts"
+      },
+      {
+        "brand": "Jack & Jones",
+        "link": "https://www.myntra.com/jack-jones-tshirts"
+      }
+    ]
+  },
+  {
+    "id": 6,
+    "question": "T-Shirt 1000 - 1500",
+    "response": [
+      {
+        "brand": "Nike",
+        "link": "https://www.nike.com/in/w/mens-tops-t-shirts-9om13znik1"
+      },
+      {
+        "brand": "Tommy Hilfiger",
+        "link": "https://www.myntra.com/tommy-hilfiger-tshirts"
+      },
+      {
+        "brand": "Levi's",
+        "link": "https://www.levi.in/men/t-shirts"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "question": "Smartphone 10000 - 20000",
+    "response": [
+      {
+        "brand": "Redmi",
+        "link": "https://www.mi.com/in/"
+      },
+      {
+        "brand": "Samsung Galaxy M Series",
+        "link": "https://www.samsung.com/in/smartphones/galaxy-m/"
+      },
+      {
+        "brand": "Realme",
+        "link": "https://www.realme.com/in/"
+      }
+    ]
+  },
+  {
+    "id": 8,
+    "question": "Smartphone 20000 - 30000",
+    "response": [
+      {
+        "brand": "OnePlus Nord",
+        "link": "https://www.oneplus.in/"
+      },
+      {
+        "brand": "Nothing Phone",
+        "link": "https://in.nothing.tech/"
+      },
+      {
+        "brand": "Motorola Edge",
+        "link": "https://www.motorola.com/in/en/smartphones"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "question": "Smartphone 30000 - 50000",
+    "response": [
+      {
+        "brand": "Google Pixel",
+        "link": "https://store.google.com/in/"
+      },
+      {
+        "brand": "Samsung Galaxy S FE",
+        "link": "https://www.samsung.com/in/smartphones/"
+      },
+      {
+        "brand": "Apple iPhone",
+        "link": "https://www.apple.com/in/iphone/"
+      }
+    ]
+  },
+  {
+    "id": 10,
+    "question": "Laptop 30000 - 50000",
+    "response": [
+      {
+        "brand": "Acer Aspire",
+        "link": "https://www.acer.com/in-en/laptops/aspire"
+      },
+      {
+        "brand": "Lenovo IdeaPad",
+        "link": "https://www.lenovo.com/in/en/laptops/ideapad/"
+      },
+      {
+        "brand": "HP 15s",
+        "link": "https://www.hp.com/in-en/laptops-and-2-in-1s.html"
+      }
+    ]
+  },
+  {
+    "id": 11,
+    "question": "Laptop 50000 - 80000",
+    "response": [
+      {
+        "brand": "ASUS Vivobook",
+        "link": "https://www.asus.com/in/laptops/for-home/vivobook/"
+      },
+      {
+        "brand": "Dell Inspiron",
+        "link": "https://www.dell.com/en-in/shop/laptops/sr/laptops/inspiron-laptops"
+      },
+      {
+        "brand": "Apple MacBook Air",
+        "link": "https://www.apple.com/in/macbook-air/"
+      }
+    ]
+  },
+  {
+    "id": 12,
+    "question": "Laptop 80000 - 120000",
+    "response": [
+      {
+        "brand": "Lenovo Legion",
+        "link": "https://www.lenovo.com/in/en/legion/"
+      },
+      {
+        "brand": "HP Spectre",
+        "link": "https://www.hp.com/in-en/shop/laptops-tablets/spectre-laptops.html"
+      },
+      {
+        "brand": "ASUS ROG",
+        "link": "https://rog.asus.com/in/laptops/"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "question": "Headphones 1000 - 3000",
+    "response": [
+      {
+        "brand": "boAt",
+        "link": "https://www.boat-lifestyle.com/collections/headphones"
+      },
+      {
+        "brand": "JBL Tune",
+        "link": "https://in.jbl.com/headphones/"
+      },
+      {
+        "brand": "Noise",
+        "link": "https://www.gonoise.com/"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "question": "Headphones 3000 - 7000",
+    "response": [
+      {
+        "brand": "Sony WH-CH Series",
+        "link": "https://www.sony.co.in/headphones"
+      },
+      {
+        "brand": "Sennheiser",
+        "link": "https://www.sennheiser.com/en-in"
+      },
+      {
+        "brand": "Skullcandy",
+        "link": "https://www.skullcandy.in/"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "question": "Headphones 7000 - 15000",
+    "response": [
+      {
+        "brand": "Sony WH-1000XM",
+        "link": "https://www.sony.co.in/headphones"
+      },
+      {
+        "brand": "Bose QuietComfort",
+        "link": "https://www.boseindia.com/en_in/products/headphones.html"
+      },
+      {
+        "brand": "Apple AirPods Max",
+        "link": "https://www.apple.com/in/airpods-max/"
+      }
+    ]
+  }
+]

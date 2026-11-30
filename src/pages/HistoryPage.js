@@ -1,20 +1,14 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { MessageBody } from '../components/ChatMessage.jsx';
-import RatingFilter from '../components/RatingFilter.jsx';
-import StarRating from '../components/StarRating.jsx';
+import { MessageBody } from '../components/ChatMessage';
+import RatingFilter from '../components/RatingFilter';
+import StarRating from '../components/StarRating';
 
-const formatDate = (iso) =>
-  new Date(iso).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+const formatDate = (iso) => new Date(iso).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
 
 function ResponseFeedbackNote({ feedback }) {
   if (!feedback) return null;
   if (feedback.liked) {
-    return (
-      <p className="feedback-note">
-        👍 {feedback.rating ? `Rated ${feedback.rating}/5` : 'Liked'}
-      </p>
-    );
+    return <p className="feedback-note">👍 {feedback.rating ? `Rated ${feedback.rating}/5` : 'Liked'}</p>;
   }
   return <p className="feedback-note">👎 {feedback.comment ? `“${feedback.comment}”` : 'Disliked'}</p>;
 }
@@ -23,7 +17,7 @@ function ConversationCard({ conversation, onDelete }) {
   const { title, updatedAt, createdAt, messages, rating, feedback } = conversation;
   return (
     <article className="history-card" data-testid="conversation">
-      <header className="history-card__head">
+      <div className="history-card__head">
         <div>
           <h3 className="history-card__title">{title}</h3>
           <p className="history-card__meta">
@@ -33,7 +27,7 @@ function ConversationCard({ conversation, onDelete }) {
         <button type="button" className="btn btn--ghost btn--small" onClick={() => onDelete(conversation.id)}>
           Delete
         </button>
-      </header>
+      </div>
 
       <div className="history-card__rating">
         <span className="history-card__label">Rating:</span>
@@ -70,6 +64,7 @@ function ConversationCard({ conversation, onDelete }) {
   );
 }
 
+/** "/history": saved conversations (newest first) with a rating filter. */
 export default function HistoryPage({ conversations, onDelete }) {
   const [filter, setFilter] = useState('all');
   const filtered =
@@ -79,7 +74,7 @@ export default function HistoryPage({ conversations, onDelete }) {
     <div className="history">
       <div className="history__top">
         <div>
-          <h2 className="history__title">Past Conversations</h2>
+          <h2 className="history__title">Previous Suggestions</h2>
           <p className="muted">
             {conversations.length} saved conversation{conversations.length === 1 ? '' : 's'}
           </p>
@@ -89,10 +84,7 @@ export default function HistoryPage({ conversations, onDelete }) {
 
       {conversations.length === 0 ? (
         <div className="empty">
-          <p>No saved conversations yet.</p>
-          <Link to="/" className="btn btn--primary">
-            Start a conversation
-          </Link>
+          <p>No saved conversations yet. Ask about a product to start one.</p>
         </div>
       ) : filtered.length === 0 ? (
         <div className="empty">

@@ -1,4 +1,4 @@
-import { MoonIcon, SunIcon } from './Icons.jsx';
+import { MoonIcon, SunIcon } from './Icons';
 
 export default function ThemeToggle({ theme, onToggle }) {
   const isDark = theme === 'dark';

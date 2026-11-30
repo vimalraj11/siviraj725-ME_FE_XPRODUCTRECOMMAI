@@ -1,0 +1,27 @@
+[
+  {
+    "id": 1,
+    "question": "Jeans",
+    "response": "Please select your budget (500 - 1000, 1000 - 1500, 1500 - 2000)"
+  },
+  {
+    "id": 2,
+    "question": "T-Shirt",
+    "response": "Please select your budget (200 - 500, 500 - 1000, 1000 - 1500)"
+  },
+  {
+    "id": 3,
+    "question": "Smartphone",
+    "response": "Please select your budget (10000 - 20000, 20000 - 30000, 30000 - 50000)"
+  },
+  {
+    "id": 4,
+    "question": "Laptop",
+    "response": "Please select your budget (30000 - 50000, 50000 - 80000, 80000 - 120000)"
+  },
+  {
+    "id": 5,
+    "question": "Headphones",
+    "response": "Please select your budget (1000 - 3000, 3000 - 7000, 7000 - 15000)"
+  }
+]

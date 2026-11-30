@@ -1,14 +1,15 @@
 import { useEffect, useRef } from 'react';
-import ChatInput from '../components/ChatInput.jsx';
-import ChatMessage from '../components/ChatMessage.jsx';
-import ConversationFeedback from '../components/ConversationFeedback.jsx';
-import SuggestionCards from '../components/SuggestionCards.jsx';
-import { STAGES } from '../utils/chatEngine.js';
+import ChatInput from '../components/ChatInput';
+import ChatMessage from '../components/ChatMessage';
+import ConversationFeedback from '../components/ConversationFeedback';
+import SuggestionCards from '../components/SuggestionCards';
+import { STAGES } from '../utils/chatEngine';
+import newChatImg from '../assets/newchat.png';
 
 const STAGE_LABEL = {
   [STAGES.PRODUCT]: 'Choose a product',
   [STAGES.BUDGET]: 'Waiting for your budget',
-  [STAGES.DONE]: 'Recommendation ready',
+  [STAGES.DONE]: 'Suggestions ready',
 };
 
 export default function ChatPage({
@@ -19,7 +20,6 @@ export default function ChatPage({
   selectedProduct,
   onSend,
   onSave,
-  onNewConversation,
   responseFeedback,
   onResponseFeedback,
   overallRating,
@@ -42,17 +42,15 @@ export default function ChatPage({
           <span>{STAGE_LABEL[stage]}</span>
           {selectedProduct && <span className="tag">{selectedProduct}</span>}
         </div>
-        <button type="button" className="btn btn--ghost" onClick={onNewConversation}>
-          Want new suggestion?
-        </button>
       </div>
 
       <div className="chat__scroll">
         {!hasMessages ? (
           <div className="welcome">
+            <img className="welcome__img" src={newChatImg} alt="" width="64" height="64" />
             <h2 className="welcome__title">What are you shopping for today?</h2>
             <p className="welcome__text">
-              Pick a product below or type your query. I'll ask for your budget and suggest the best options.
+              Pick a product or type your query. I'll ask for your budget and suggest the best brands.
             </p>
             <SuggestionCards onSelect={onSend} />
           </div>
@@ -64,6 +62,7 @@ export default function ChatPage({
                 message={m}
                 feedback={responseFeedback[m.id]}
                 onFeedback={onResponseFeedback}
+                onOption={onSend}
               />
             ))}
             <ConversationFeedback

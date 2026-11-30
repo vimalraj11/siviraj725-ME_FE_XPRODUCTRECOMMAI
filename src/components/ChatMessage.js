@@ -1,44 +1,65 @@
 import { useCallback, useState } from 'react';
-import FeedbackModal from './FeedbackModal.jsx';
-import StarRating from './StarRating.jsx';
-import { BotIcon, ThumbDownIcon, ThumbUpIcon } from './Icons.jsx';
+import FeedbackModal from './FeedbackModal';
+import StarRating from './StarRating';
+import { ThumbDownIcon, ThumbUpIcon } from './Icons';
+import botImg from '../assets/bot.png';
+import personImg from '../assets/person.png';
 
-const formatTime = (iso) =>
-  new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+const formatTime = (iso) => new Date(iso).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
 
-export function MessageBody({ message }) {
+/** Message content shared by the chat and the history page. */
+export function MessageBody({ message, onOption }) {
   return (
     <>
       <p className="bubble__text">{message.text}</p>
       {message.items?.length > 0 && (
         <ul className="recs">
-          {message.items.map((item) => (
-            <li key={item.name} className="recs__item">
-              <span className="recs__name">{item.name}</span>
-              <span className="recs__price">{item.price}</span>
+          {message.items.map((item, i) => (
+            <li key={`${item.name}-${i}`} className="recs__item">
+              <span className="recs__main">
+                <span className="recs__name">{item.name}</span>
+                {item.detail && <span className="recs__detail">{item.detail}</span>}
+              </span>
+              {item.link && (
+                <a className="recs__link" href={item.link} target="_blank" rel="noopener noreferrer">
+                  Visit ↗
+                </a>
+              )}
             </li>
           ))}
         </ul>
+      )}
+      {onOption && message.options?.length > 0 && (
+        <div className="options" role="group" aria-label="Choose a budget">
+          {message.options.map((option) => (
+            <button key={option} type="button" className="option" onClick={() => onOption(option)}>
+              {option}
+            </button>
+          ))}
+        </div>
       )}
     </>
   );
 }
 
-export default function ChatMessage({ message, feedback, onFeedback }) {
+/**
+ * One chat message. AI replies get thumbs up/down controls that stay hidden until the
+ * reply is hovered or focused: 👍 opens a 1–5 star rating, 👎 opens a feedback dialog.
+ */
+export default function ChatMessage({ message, feedback, onFeedback, onOption }) {
   const [hovered, setHovered] = useState(false);
   const [ratingOpen, setRatingOpen] = useState(false);
   const [modalOpen, setModalOpen] = useState(false);
-  const isBot = message.sender === 'bot';
-
   const closeModal = useCallback(() => setModalOpen(false), []);
 
-  if (!isBot) {
+  if (message.sender !== 'bot') {
     return (
       <div className="msg msg--user">
         <div className="bubble bubble--user">
           <MessageBody message={message} />
           <time className="bubble__time">{formatTime(message.time)}</time>
         </div>
+        <img className="avatar" src={personImg} alt="" width="32" height="32" />
       </div>
     );
   }
@@ -58,16 +79,14 @@ export default function ChatMessage({ message, feedback, onFeedback }) {
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setHovered(false)}
       data-testid="bot-message"
     >
-      <span className="avatar" aria-hidden="true">
-        <BotIcon />
-      </span>
+      <img className="avatar" src={botImg} alt="" width="32" height="32" />
       <div className="msg__col">
         <div className="bubble bubble--bot">
-          <MessageBody message={message} />
+          <MessageBody message={message} onOption={onOption} />
           <time className="bubble__time">{formatTime(message.time)}</time>
 
           {/* Always mounted; hidden via CSS until the message is hovered/focused. */}
-          <div className="feedback-controls" role="group" aria-label="Rate this response" aria-hidden={!showControls}>
+          <div className="feedback-controls" role="group" aria-label="Rate this response">
             <button
               type="button"
               className={`icon-btn ${liked ? 'is-active' : ''}`}

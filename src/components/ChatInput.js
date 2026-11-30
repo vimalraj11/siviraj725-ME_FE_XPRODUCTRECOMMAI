@@ -1,8 +1,8 @@
 import { useState } from 'react';
 
 /**
- * Chat composer. Ask and Save share one form and both use type="submit"
- * (an assessment requirement); Save cancels the native submit and saves instead.
+ * Chat composer. "Ask" is the form's only submit button (type="submit");
+ * "Save" is a plain button so a selector for button[type='submit'] stays unique.
  */
 export default function ChatInput({ value, onChange, onAsk, onSave }) {
   const [error, setError] = useState('');
@@ -45,15 +45,7 @@ export default function ChatInput({ value, onChange, onAsk, onSave }) {
         <button type="submit" className="btn btn--primary">
           Ask
         </button>
-        <button
-          type="submit"
-          className="btn btn--secondary"
-          onClick={(e) => {
-            e.preventDefault();
-            setError('');
-            onSave();
-          }}
-        >
+        <button type="button" className="btn btn--secondary" onClick={onSave}>
           Save
         </button>
       </div>
