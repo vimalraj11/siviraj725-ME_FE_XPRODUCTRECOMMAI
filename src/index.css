@@ -275,6 +275,7 @@ p {
   border: 1px solid var(--border);
   border-radius: 20px;
   box-shadow: var(--shadow);
+  height: calc(100vh - 104px);
   height: calc(100dvh - 104px);
   min-height: 480px;
   overflow: hidden;
@@ -518,7 +519,8 @@ p {
   visibility: hidden;
   opacity: 0;
   transform: translateY(4px);
-  transition: opacity 0.12s, transform 0.12s, visibility 0.12s;
+  /* Hide: fade out, then flip visibility. Show: flip visibility immediately. */
+  transition: opacity 0.12s, transform 0.12s, visibility 0s linear 0.12s;
   position: absolute;
   top: -16px;
   right: 10px;
@@ -532,10 +534,12 @@ p {
 }
 
 .msg--bot:hover .feedback-controls,
-.msg--bot.is-hovered .feedback-controls {
+.msg--bot.is-hovered .feedback-controls,
+.msg--bot:focus-within .feedback-controls {
   visibility: visible;
   opacity: 1;
   transform: none;
+  transition: opacity 0.12s, transform 0.12s, visibility 0s;
 }
 
 .msg--bot:focus-visible {
@@ -906,6 +910,7 @@ p {
   }
 
   .chat {
+    height: calc(100vh - 130px);
     height: calc(100dvh - 130px);
     border-radius: 16px;
   }
@@ -943,5 +948,74 @@ p {
 @media (max-width: 380px) {
   .cards {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Composer validation ---------- */
+.composer__field {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.composer__field .composer__input {
+  width: 100%;
+}
+
+.composer__input.is-invalid {
+  border-color: var(--danger);
+}
+
+.composer__error {
+  font-size: 0.8rem;
+  color: var(--danger);
+}
+
+.composer__actions {
+  align-self: flex-start;
+}
+
+@media (max-width: 640px) {
+  .composer__actions {
+    align-self: stretch;
+  }
+}
+
+/* ---------- Small screens: compact header + chat bar ---------- */
+@media (max-width: 640px) {
+  .header__inner {
+    position: relative;
+    row-gap: 6px;
+  }
+
+  .brand {
+    padding-right: 48px; /* room for the pinned theme toggle */
+  }
+
+  .nav {
+    width: 100%;
+  }
+
+  .theme-toggle {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    padding: 7px;
+  }
+
+  .chat__bar {
+    padding: 10px 12px;
+    row-gap: 8px;
+  }
+
+  .chat__bar .btn {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+  }
+
+  .chat__status {
+    font-size: 0.82rem;
   }
 }

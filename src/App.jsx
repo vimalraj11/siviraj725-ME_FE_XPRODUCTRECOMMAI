@@ -17,6 +17,13 @@ const getInitialTheme = () => {
   return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 };
 
+/**
+ * Root component. Owns all application state so the active chat survives
+ * navigating between "/" and "/history":
+ *  - the current conversation (messages, stage, selected product, overall rating/feedback)
+ *  - saved conversations and per-response feedback, both persisted in localStorage
+ *  - the light/dark theme
+ */
 export default function App() {
   // Theme
   const [theme, setTheme] = useState(getInitialTheme);
@@ -32,29 +39,23 @@ export default function App() {
   const [overallFeedback, setOverallFeedback] = useState('');
   const [isSaved, setIsSaved] = useState(false);
 
-  // Persisted data
-  const [conversations, setConversations] = useState([]);
-  const [responseFeedback, setResponseFeedback] = useState({});
-  const [loaded, setLoaded] = useState(false);
+  // Persisted data: read from localStorage during initialisation (lazy useState),
+  // so the very first render already has saved data. No empty-state flash on
+  // /history, and no risk of persisting [] over stored data before it loads.
+  const [conversations, setConversations] = useState(() => readJSON(KEYS.conversations, []));
+  const [responseFeedback, setResponseFeedback] = useState(() => readJSON(KEYS.responseFeedback, {}));
 
   const [toast, setToast] = useState('');
   const toastTimer = useRef(null);
 
-  // Load from localStorage
+  // Persist to localStorage whenever the data changes.
   useEffect(() => {
-    setConversations(readJSON(KEYS.conversations, []));
-    setResponseFeedback(readJSON(KEYS.responseFeedback, {}));
-    setLoaded(true);
-  }, []);
-
-  // Persist to localStorage
-  useEffect(() => {
-    if (loaded) writeJSON(KEYS.conversations, conversations);
-  }, [conversations, loaded]);
+    writeJSON(KEYS.conversations, conversations);
+  }, [conversations]);
 
   useEffect(() => {
-    if (loaded) writeJSON(KEYS.responseFeedback, responseFeedback);
-  }, [responseFeedback, loaded]);
+    writeJSON(KEYS.responseFeedback, responseFeedback);
+  }, [responseFeedback]);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -98,6 +99,8 @@ export default function App() {
   // Once a conversation has been saved, keep the saved copy in sync with edits.
   useEffect(() => {
     if (isSaved && messages.length) upsertConversation(buildConversation());
+    // buildConversation/upsertConversation are recreated every render; listing the
+    // underlying state values is what should trigger a re-sync.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [messages, overallRating, overallFeedback, responseFeedback]);
 
